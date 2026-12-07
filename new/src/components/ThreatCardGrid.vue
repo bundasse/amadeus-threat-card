@@ -99,15 +99,8 @@ function deleteSelected() {
   }
 }
 
-// CSV 파일 가져오기 (xlsx는 SheetJS 별도 등록 필요)
-function importCsv() {
-  if (table) {
-    table.import("csv", ".csv");
-  }
-}
-
 // 부모에서 ref 로 접근할 수 있도록 메서드 노출
-defineExpose({ getJson, setJson, addRow, clearRows, deleteSelected, importCsv });
+defineExpose({ getJson, setJson, addRow, clearRows, deleteSelected });
 </script>
 
 <style>

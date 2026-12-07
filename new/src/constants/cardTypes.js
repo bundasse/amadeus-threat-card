@@ -93,6 +93,30 @@ export function sanitizeValue(field, value) {
   return pattern ? text.replace(pattern, "") : text;
 }
 
+// 부호를 붙여 표시하는 스탯 필드 (공격치 / 방어치)
+export const SIGNED_STAT_FIELDS = ["attack", "guard"];
+
+/**
+ * 공격치/방어치의 부호 보정
+ *
+ * 엑셀에서 "+2" 를 입력하면 수식으로 해석되어 2 로 저장되므로,
+ * 가져오기 단계에서 양수에 "+" 를 되살린다.
+ * (0 / 음수 / 빈 값 / 이미 부호가 있는 값은 그대로 둔다)
+ *
+ * @param {string} field 필드명
+ * @param {*} value 정화된 값
+ * @returns {string} 부호가 보정된 값
+ */
+export function normalizeSignedStat(field, value) {
+  if (!SIGNED_STAT_FIELDS.includes(field)) return value;
+
+  const text = value == null ? "" : String(value).trim();
+  if (!text || /^[+-]/.test(text)) return text;
+
+  const number = Number(text);
+  return Number.isFinite(number) && number > 0 ? `+${text}` : text;
+}
+
 /**
  * 공통 컬럼 + 카드 종류별 컬럼을 조립해 반환
  * Tabulator 가 정의를 변형할 수 있으므로 호출할 때마다 새 객체를 만든다.
