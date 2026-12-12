@@ -29,7 +29,6 @@ TRPG 게임인 '신화창세RPG 아마데우스'에서 사용하는 카드를 �
 ### 사용 프레임워크 및 툴
 
 - [Vue.js](https://vuejs.org/) - JS framework
-- [Tailwind Css](https://tailwindcss.com/) - CSS framework
 - [dom-to-image](https://github.com/tsayen/dom-to-image) - 이미지 위에 텍스트를 입혀서 파일로 저장할 수 있는 라이브러리
 - [Filesaver](https://github.com/eligrey/FileSaver.js/) - 파일 저장 라이브러리
 - Tabulator - Grid 라이브러리. 여러 데이터를 한번에 입력하기 위한 용도로 추가
