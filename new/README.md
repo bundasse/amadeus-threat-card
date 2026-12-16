@@ -22,7 +22,7 @@ TRPG 게임인 '신화창세RPG 아마데우스'에서 사용하는 카드를 �
 
 ### 링크
 
-- Live Site URL: [http://bundasse.dothome.co.kr/](http://bundasse.dothome.co.kr/)
+- URL: [http://bundasse.dothome.co.kr/](http://bundasse.dothome.co.kr/)
 
 ## 개발과정
 
